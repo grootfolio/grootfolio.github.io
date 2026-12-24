@@ -12,7 +12,7 @@ const LINKS = {
 // The sample name built into the GLB is hidden at runtime and redrawn with these two lines.
 const WALL_SIGN = {
     name: 'ImGroot',
-    title: 'Developer',
+    title: '#1 Staff',
 };
 
 const popup = document.getElementById('popup');

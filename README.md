@@ -7,7 +7,7 @@ An interactive 3D room portfolio built with **Three.js**, **GSAP** and a **Blend
 - Click the **PORTFOLIO** sign on the shelf → opens the panel: **About Me**, **Experience**, **Projects**.
 - Click the **3D Discord sign** next to it (blue rounded plaque + raised white mascot) → opens the Discord profile (`discord.com/users/1335545431702245438`).
 - Click props (mug, rubik's cube, skateboard, book, cactus, backpack, pokeball) → they jump; the chair spins.
-- Orbit the room with mouse or touch; the wall board reads **ImGroot / Developer**.
+- Orbit the room with mouse or touch; the wall board reads **ImGroot / #1 Staff**.
 
 ## Tech stack
 
