@@ -58,17 +58,17 @@ Everything personal lives in **`index.html`** — each block is marked with an `
 |---|---|---|
 | **Browser tab / SEO** | `index.html` lines 6–14 | meta description, author, `<title>` |
 | **Welcome popup** | `index.html` lines 29–37 (`#welcome`) | "Welcome to ImGroot's digital office!" is on line 34 |
-| **About Me** | `index.html` lines 45–60 (`#about-me`) | Name and Discord (`ImGroot` link) are live; age, location, languages, occupation, bio are placeholders in `[brackets]` |
-| **Experience** | `index.html` lines 62–103 (`#work-experience`) | 5 entries, newest first: **Shine External** (Support Staff, 2.3k members, Current), **Axis External** (Support Staff, 11k members, Current), then past roles: Ronix Hub (Support Staff, 894k, link `https://discord.gg/ronix`), Munchen Key Hub (Manager, ~3k), Zorara (Support Staff). Copy one whole `<div class="experience-item">…</div>` block to add another |
-| **Projects** | `index.html` lines 105–132 (`#projects`) | One card: the **To Be Continued** taped card (lines 122–130). A ready-made `<div class="project-card">` template is in the comment on lines 106–118 — uncomment/copy it and drop a screenshot in `public/` to add a real project |
+| **About Me** | `index.html` lines 45–57 (`#about-me`) | Name (ImGroot), Discord (linked `ImGroot`), Age (16), Location (Cambodia), Languages Spoken (English) — all live; Occupation and short bio were removed |
+| **Experience** | `index.html` lines 59–100 (`#work-experience`) | 5 entries, newest first: **Shine External** (Support Staff, 2.3k members, Current), **Axis External** (Support Staff, 11k members, Current), then past roles: Ronix Hub (Support Staff, 894k, link `https://discord.gg/ronix`), Munchen Key Hub (Manager, ~3k), Zorara (Support Staff). Copy one whole `<div class="experience-item">…</div>` block to add another |
+| **Projects** | `index.html` lines 102–129 (`#projects`) | One card: the **To Be Continued** taped card (lines 119–127). A ready-made `<div class="project-card">` template is in the comment on lines 103–115 — uncomment/copy it and drop a screenshot in `public/` to add a real project |
 | **To Be Continued card / tape** | `style.css` lines 239–308 (mobile tweak at 354) | `.project-card--soon`, `.tape`, blink animation, `--color-tape` / `--color-tape-dark` in `:root` |
 | **Discord sign — link** | `main.js` lines 6–9 (`LINKS`) | Clicking the shelf tile opens `LINKS.discord` |
-| **Discord sign — 3D model** | `main.js` lines 97–171 | `DISCORD_LOGO_PX` (lines 97–116) is the mascot outline traced from the logo; `buildDiscordSign()` (lines 120–171) builds the blue rounded plaque + extruded white mascot. Tile size/shape/colors live there |
+| **Discord sign — 3D model** | `main.js` lines 97–195 | `DISCORD_LOGO_PX` (lines 97–116) is the mascot outline traced from the logo. `SIGN_MOUNT` (lines 118–126) holds the shelf board's front-face normal `(0.9916, 0.1293)` and the old logo's centre on that face; the board leans back 7.42°, so `buildDiscordSign()` (lines 128–195) tilts the plaque to match and sinks its back 0.04 into the board (`TILE`, `THICK`, `EMBED` live there) so it sits flush |
 | **Name board on the room's wall** | `main.js` lines 11–16 (`WALL_SIGN`) | Set `name` and `title` (leave `title: ''` for one line) |
 | **Which 3D objects are clickable** | `main.js` lines 46–52 | Matched with spaces/dots/case stripped, so `Rubix Cube` matches the GLB node `Rubix_Cube` |
-| **Click behavior** | `main.js` lines 307–335 (`handleClick`) | `Portfolio` opens the panel, `Discord`/`Github` (sign board) open the Discord profile, `Chair` spins, everything else jumps. Tap-vs-drag detection is lines 337–352 (moves under 6px count as a click) |
+| **Click behavior** | `main.js` lines 331–359 (`handleClick`) | `Portfolio` opens the panel, `Discord`/`Github` (sign board) open the Discord profile, `Chair` spins, everything else jumps. Tap-vs-drag detection is lines 361–376 (moves under 6px count as a click) |
 | **Colors / fonts / layout** | `style.css` lines 1–8 (`:root`) | `--color-primary`, `--color-background`, `--color-secondary`, `--color-text`, `--color-tape`, `--color-tape-dark` |
-| **Camera start position** | `main.js` lines 242–271 | Desktop and mobile (`width < 800`) positions, zoom limits, orbit range |
+| **Camera start position** | `main.js` lines 266–296 | Desktop and mobile (`width < 800`) positions, zoom limits, orbit range |
 | **Build / deploy check** | `scripts/verify.mjs`, `.github/workflows/pages.yml` | Add required files to `REQUIRED` in `verify.mjs` if the site gains new core assets |
 
 ### Clickable objects in the room

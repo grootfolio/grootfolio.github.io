@@ -115,14 +115,23 @@ const DISCORD_LOGO_PX = {
     ],
 };
 
-// 3D Discord sign standing on the shelf where the GitHub logo used to be:
-// a blue rounded plaque with the white mascot extruded in front of it.
+// 3D Discord sign mounted on the shelf board where the GitHub logo used to be.
+// The board (GLB node "Github", material Link_Base) leans back 7.42°: its front face
+// normal is (0.9916, 0.1293, 0) and the old logo sat centred at (-3.0150, 5.9146, -3.3056).
+// The plaque is tilted to the same angle and its back is sunk 0.04 into the board,
+// so it sits flush instead of standing upright in front of the tilted board.
+const SIGN_MOUNT = {
+    normal: { x: 0.9916, y: 0.1293 },   // shelf board front-face normal (leaning back)
+    point: { x: -3.0150, y: 5.9146, z: -3.3056 }, // centre of the old logo on that face
+};
+
 function buildDiscordSign() {
     const group = new THREE.Group();
     group.name = 'Discord';
 
-    const TILE = 0.575;                     // tile edge, world units (matches the old logo plate)
-    const THICK = 0.08;                     // plaque thickness
+    const TILE = 0.575;                     // tile edge, world units (matches the old logo footprint)
+    const THICK = 0.10;                     // plaque thickness
+    const EMBED = 0.04;                     // how far the plaque back sinks into the shelf board
     const k = TILE / DISCORD_LOGO_PX.size;  // world units per source pixel
     const cx = DISCORD_LOGO_PX.size / 2;
     const cy = DISCORD_LOGO_PX.size / 2;
@@ -156,7 +165,7 @@ function buildDiscordSign() {
         }),
         new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, metalness: 0 })
     );
-    logo.position.z = THICK / 2 + 0.004; // sits proud of the plaque face, back edge tucked in
+    logo.position.z = THICK / 2 - 0.004; // back of the extrusion buried 0.012 in the plaque face
     group.add(logo);
 
     group.traverse(child => {
@@ -165,8 +174,23 @@ function buildDiscordSign() {
             child.receiveShadow = true;
         }
     });
-    group.position.set(-2.972 + THICK / 2, 5.912, -3.3055); // back of the plaque rests on the sign board
-    group.rotation.y = Math.PI / 2; // face into the room (+X)
+
+    // Seat the plaque on the leaning board face: centre = mount point + (THICK/2 - EMBED) along the normal.
+    const nLen = Math.hypot(SIGN_MOUNT.normal.x, SIGN_MOUNT.normal.y);
+    const nx = SIGN_MOUNT.normal.x / nLen, ny = SIGN_MOUNT.normal.y / nLen;
+    const offset = THICK / 2 - EMBED;
+    group.position.set(
+        SIGN_MOUNT.point.x + nx * offset,
+        SIGN_MOUNT.point.y + ny * offset,
+        SIGN_MOUNT.point.z
+    );
+
+    // local +Z -> board normal: first turn the tile to face into the room (+X), then lean it
+    // back around world Z by the board's tilt (7.42°).
+    const lean = Math.atan2(ny, nx);
+    const qFace = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2);
+    const qLean = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), lean);
+    group.quaternion.multiplyQuaternions(qLean, qFace);
     return group;
 }
 
