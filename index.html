@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ImGroot - Interactive 3D portfolio room showcasing experience and projects">
+    <meta name="keywords" content="portfolio, 3D, Three.js, JavaScript, interactive, ImGroot">
+    <meta name="author" content="ImGroot">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff9100'/%3E%3Ctext x='16' y='25' font-size='24' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%23F8EDFF'%3EI%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Pixelify+Sans:wght@400..700&family=Sono:wght@200&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <title>ImGroot's room!</title>
+</head>
+<body>
+    <!--Three.js canvas-->
+    <div class="portfolio">
+        <canvas id="portfolio-canvas"></canvas>
+    </div>
+
+    <!--Loading screen-->
+    <div id="loading" class="loading">
+        <h2>Loading your 3D experience...</h2>
+        <p>The digital room is being rendered. This may take a few seconds!</p>
+    </div>
+
+    <!--Welcome message-->
+    <div id="welcome" class="welcome">
+        <div class="welcome-content">
+            <button id="welcome-exit-button" class="popup-close">&times;</button>
+            <div class="popup-body">
+                    <h2>Hello there,</h2>
+                    <p>Welcome to ImGroot's digital office! Stay for as long as you'd like :)</p>
+            </div>
+        </div>
+    </div>
+
+    <!--Portfolio Popup-->
+    <div id="popup" class="popup hidden">
+        <div class="popup-content">
+            <button id="popup-exit-button" class="popup-close">&times;</button>
+            <div class="popup-body">
+
+                <!-- ======================= ABOUT ME — EDIT HERE ======================= -->
+                <section class="portfolio-section" id="about-me">
+                    <h2>About Me</h2>
+                    <div class="about-me-content">
+                        <div class="personal-info">
+                            <p><strong>Name:</strong> ImGroot</p>
+                            <p><strong>Discord:</strong> <a href="https://discord.com/users/1335545431702245438" target="_blank" rel="noopener noreferrer">ImGroot</a></p>
+                            <!-- EDIT: the next 4 lines are placeholders — put your real details in -->
+                            <p><strong>Age:</strong> [your age]</p>
+                            <p><strong>Location:</strong> [City, Country]</p>
+                            <p><strong>Languages Spoken:</strong> [your languages]</p>
+                            <p><strong>Occupation:</strong> [your role / what you do]</p>
+                            <p>[Short bio — 2–3 sentences about what you do, what you enjoy, and what you're working toward.]</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ======================= EXPERIENCE — EDIT HERE ======================= -->
+                <!-- Copy one whole <div class="experience-item">…</div> block per role. -->
+                <section class="portfolio-section" id="work-experience">
+                    <h2>Experience</h2>
+                    <div class="experience-list">
+                        <div class="experience-item">
+                            <h3>Support Staff</h3>
+                            <p><strong>Shine External</strong> | 2.3k members | Current</p>
+                            <ul>
+                                <li>Member support for the Shine External Discord community.</li>
+                            </ul>
+                        </div>
+                        <div class="experience-item">
+                            <h3>Support Staff</h3>
+                            <p><strong>Axis External</strong> | 11k members | Current</p>
+                            <ul>
+                                <li>Member support for the Axis External Discord community.</li>
+                            </ul>
+                        </div>
+                        <div class="experience-item">
+                            <h3>Support Staff</h3>
+                            <p><strong><a href="https://discord.gg/ronix" target="_blank" rel="noopener noreferrer">Ronix Hub</a></strong> | 894k members | Past</p>
+                            <ul>
+                                <li>Member support and ticket handling for an 894,000-member Discord community.</li>
+                            </ul>
+                        </div>
+                        <div class="experience-item">
+                            <h3>Manager</h3>
+                            <p><strong>Munchen Key Hub</strong> | ~3k members | Past</p>
+                            <ul>
+                                <li>Managed staff and day-to-day operations for a ~3,000-member Discord community.</li>
+                            </ul>
+                        </div>
+                        <div class="experience-item">
+                            <h3>Support Staff</h3>
+                            <p><strong>Zorara</strong> | Past</p>
+                            <ul>
+                                <li>Member support for the Zorara Discord community.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ======================= PROJECTS — EDIT HERE ======================= -->
+                <!-- Each project is one <div class="project-card">…</div> block.
+                     To add a real project, copy the template below and drop its screenshot in public/ (e.g. public/project-1.png):
+                     <div class="project-card">
+                         <div class="project-image"><img src="./public/project-1.png" alt="Project screenshot"></div>
+                         <div class="project-details">
+                             <h3>[Project name]</h3>
+                             <p>[What it does, the stack it uses, and what was interesting about building it.]</p>
+                             <div class="project-links">
+                                 <a href="YOUR_PROJECT_LINK" target="_blank" rel="noopener noreferrer">View Project</a>
+                                 <a href="YOUR_REPO_LINK" target="_blank" rel="noopener noreferrer">GitHub</a>
+                             </div>
+                         </div>
+                     </div> -->
+                <section class="portfolio-section" id="projects">
+                    <h2>Projects</h2>
+                    <div class="project-grid">
+                        <div class="project-card project-card--soon">
+                            <span class="tape tape-top" aria-hidden="true"></span>
+                            <span class="tape tape-bottom" aria-hidden="true"></span>
+                            <div class="soon-content">
+                                <span class="soon-label">Work in progress</span>
+                                <h3>To Be Continued</h3>
+                                <p>New projects are on the way.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!--Import Three.js-->
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.166.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.166.0/examples/jsm/"
+          }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+    <!--Main Script-->
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
